@@ -1,0 +1,121 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #000000;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    background-color: rgb(255, 255, 32);
+    width: 200px;
+    height: 250px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.5s ease, opacity 0.5s ease;
+}
+.card h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #333;
+}
+.card p {
+    margin: 10px 0 0;
+    color: #666;
+}
+.card-scale:hover {
+    animation: scaleAnimation 0.3s ease forwards;
+}
+@keyframes scaleAnimation {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+.card-rotate.clicked {
+    animation: rotateAnimation 0.8s ease-in-out forwards;
+}
+@keyframes rotateAnimation {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg); }
+}
+.card-pulse {
+    animation: pulseAnimation 2s infinite ease-in-out;
+}
+@keyframes pulseAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+.card-fade {
+    opacity: 0.6;
+}
+.card-fade:hover {
+    animation: fadeAnimation 0.5s ease forwards;
+}
+@keyframes fadeAnimation {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+.card-bounce.clicked {
+    animation: bounceAnimation 0.6s ease-in-out;
+}
+@keyframes bounceAnimation {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(-30px); }
+    60% { transform: translateY(0); }
+    80% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+.card-color:hover {
+    animation: colorAnimation 1s ease forwards;
+}
+@keyframes colorAnimation {
+    0% { background-color: rgb(255, 255, 32); }
+    50% { background-color: rgb(255, 165, 0); }
+    100% { background-color: rgb(255, 69, 0); }
+}
+.card-slide {
+    transform: translateX(-50px);
+    opacity: 0;
+}
+.card-slide:hover {
+    animation: slideAnimation 0.5s ease forwards;
+}
+@keyframes slideAnimation {
+    0% { transform: translateX(-50px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+.card-flip.clicked {
+    animation: flipAnimation 0.8s ease-in-out forwards;
+}
+@keyframes flipAnimation {
+    0% { transform: perspective(600px) rotateY(0deg); }
+    100% { transform: perspective(600px) rotateY(180deg); }
+}
+.card-shake:hover {
+    animation: shakeAnimation 0.5s ease-in-out;
+}
+@keyframes shakeAnimation {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+.card-glow {
+    animation: glowAnimation 2s infinite ease-in-out;
+}
+@keyframes glowAnimation {
+    0% { box-shadow: 0 0 5px rgba(255, 255, 32, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(255, 255, 32, 1); }
+    100% { box-shadow: 0 0 5px rgba(255, 255, 32, 0.5); }
+}
